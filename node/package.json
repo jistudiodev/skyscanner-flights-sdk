@@ -1,0 +1,8 @@
+{
+  "name": "@jistudiodev/skyscanner-flights-sdk",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.mjs",
+  "description": "Zero-dependency Node.js SDK for live Skyscanner flight prices via Apify Cloud",
+  "license": "MIT"
+}

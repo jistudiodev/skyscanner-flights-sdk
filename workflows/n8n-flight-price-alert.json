@@ -1,0 +1,64 @@
+{
+  "name": "JiStudio — Daily Cheap Flight Fare Watch (Skyscanner)",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Daily Morning Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "Run Skyscanner Actor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/jistudio~skyscanner-flights-scraper/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "={{ $env.APIFY_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"origin\":\"SGN\",\"destination\":\"SIN\",\"departDate\":\"2026-12-20\",\"currency\":\"USD\",\"maxResults\":5}"
+      }
+    }
+  ],
+  "connections": {
+    "Daily Morning Check": {
+      "main": [
+        [
+          {
+            "node": "Run Skyscanner Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

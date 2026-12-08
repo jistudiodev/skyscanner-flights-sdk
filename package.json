@@ -1,0 +1,32 @@
+{
+  "name": "skyscanner-flights-sdk",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js 18+ ESM SDK for live multi-airline Skyscanner flight search & fare monitoring via Apify",
+  "type": "module",
+  "main": "./node/index.mjs",
+  "exports": {
+    ".": "./node/index.mjs"
+  },
+  "files": [
+    "node/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "skyscanner",
+    "flights",
+    "travel-api",
+    "airfare",
+    "apify"
+  ],
+  "author": "JiStudio <dev@jistudio.dev>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jistudiodev/skyscanner-flights-sdk.git"
+  },
+  "homepage": "https://jistudiodev.github.io/skyscanner-flights/"
+}
